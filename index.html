@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30-Minute German A1</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<nav class="sticky-top" aria-label="Sections">
+  <div class="wrap links">
+    <a href="#home">Plan</a><a href="#lesson">Lesson</a><a href="#vocab">Words</a>
+    <a href="#grammar">Grammar</a><a href="#quiz">Quiz</a><a href="#progress">Progress</a>
+  </div>
+</nav>
+<main class="wrap">
+<section id="home">
+  <h1>Today's 30-Minute German Plan</h1>
+  <ol id="plan"></ol>
+  <div class="bar" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="100"><span id="sessionBar"></span></div>
+  <p class="muted" id="sessionText"></p>
+  <button class="btn-main" id="startSession">Start Session</button>
+</section>
+
+<section id="lesson">
+  <h2>Lesson</h2>
+  <div class="accordion accordion-flush" id="blocks">
+    <div class="block" data-title="Vocabulary Review" data-min="5">
+      <p>Open <a href="#vocab">Words</a>. Say each word aloud with its article, flip the card, then read the example twice.</p>
+    </div>
+    <div class="block" data-title="Grammar Lesson" data-min="8">
+      <p>Pick one tab in <a href="#grammar">Grammar</a>. Read the rules, then write three sentences of your own.</p>
+      <p>Warm-up: <span lang="de">Ich lerne Deutsch. Du lernst Deutsch. Er lernt Deutsch.</span></p>
+    </div>
+    <div class="block" data-title="Listening / Reading" data-min="7">
+      <p lang="de" id="story">Hallo! Ich heiße Anna und ich komme aus Spanien. Ich wohne in Berlin. Ich stehe um sieben Uhr auf. Dann trinke ich Kaffee und esse ein Brötchen. Um acht Uhr fahre ich mit dem Bus zur Arbeit. Am Abend koche ich und lese ein Buch.</p>
+      <button class="btn-line" id="speak">Play audio</button>
+      <p>1. Where does Anna live?<br>2. When does she get up?<br>3. How does she get to work?</p>
+      <details><summary>Show answers</summary>Berlin. At seven. By bus.</details>
+    </div>
+    <div class="block" data-title="Speaking / Writing" data-min="5">
+      <p>Answer aloud, then write your answers:</p>
+      <ul lang="de"><li>Wie heißt du?</li><li>Woher kommst du?</li><li>Was machst du am Morgen?</li><li>Was isst du gern?</li></ul>
+      <textarea rows="4" aria-label="Your writing" placeholder="Ich heiße …"></textarea>
+    </div>
+    <div class="block" data-title="Quiz / Self-Test" data-min="5">
+      <p>Take the <a href="#quiz">10-question quiz</a>. Read each explanation, especially after a mistake.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vocab">
+  <h2>Words</h2>
+  <p class="muted" id="cardCount"></p>
+  <button class="flashcard" id="card" aria-live="polite"></button>
+  <div class="row-btns">
+    <button class="btn-text" id="prev">Previous</button>
+    <button class="btn-text" id="shuffle">Shuffle</button>
+    <button class="btn-text" id="master"></button>
+    <button class="btn-text" id="next">Next</button>
+  </div>
+</section>
+
+<section id="grammar">
+  <h2>Grammar</h2>
+  <div class="tabs" role="tablist">
+    <button class="active" data-bs-toggle="tab" data-bs-target="#g1" role="tab">Verbs &amp; Tenses</button>
+    <button data-bs-toggle="tab" data-bs-target="#g2" role="tab">Nouns &amp; Articles</button>
+    <button data-bs-toggle="tab" data-bs-target="#g3" role="tab">Pronouns</button>
+    <button data-bs-toggle="tab" data-bs-target="#g4" role="tab">Sentence Structure</button>
+    <button data-bs-toggle="tab" data-bs-target="#g5" role="tab">Prepositions</button>
+  </div>
+  <div class="tab-content">
+    <ul class="tab-pane fade show active" id="g1">
+      <li>Present tense endings: -e, -st, -t, -en, -t, -en.<em>Ich wohne hier. Du wohnst hier. Wir wohnen hier.</em></li>
+      <li>Modals (können, müssen, wollen, möchten): modal in position 2, infinitive at the end.<em>Ich kann schwimmen. Ich muss arbeiten. Wir wollen reisen. Ich möchte zahlen.</em></li>
+      <li>Separable verbs: the prefix goes to the end.<em>Ich stehe um 7 Uhr auf. Er kauft heute ein. Wir sehen abends fern.</em></li>
+      <li>Perfekt: haben or sein + past participle. Use sein for movement or change.<em>Ich habe Pizza gegessen. Er ist nach Köln gefahren. Wir haben Deutsch gelernt.</em></li>
+    </ul>
+    <ul class="tab-pane fade" id="g2">
+      <li>Every noun is capitalised and has a gender: der, die or das.<em>der Tisch, die Lampe, das Buch</em></li>
+      <li>Plurals vary, so learn them with the noun. The plural article is die.<em>die Tische, die Lampen, die Bücher</em></li>
+      <li>Nominative is the subject.<em>Der Mann ist nett. Ein Hund läuft. Die Frau liest.</em></li>
+      <li>Accusative is the direct object. Only masculine changes: den, einen.<em>Ich sehe den Mann. Er hat einen Hund. Sie liest das Buch.</em></li>
+    </ul>
+    <ul class="tab-pane fade" id="g3">
+      <li>Personal: ich, du, er, sie, es, wir, ihr, sie, Sie (formal).<em>Du bist nett. Wir sind hier. Kommen Sie mit?</em></li>
+      <li>Accusative: mich, dich, ihn, sie, es, uns, euch, sie, Sie.<em>Ich liebe dich. Er kennt mich. Ich sehe ihn.</em></li>
+      <li>Possessive: mein, dein, sein, ihr, unser, euer, ihr, Ihr. Add -e before feminine and plural.<em>Das ist mein Bruder. Das ist meine Schwester. Wo sind deine Schlüssel?</em></li>
+    </ul>
+    <ul class="tab-pane fade" id="g4">
+      <li>The verb is in position 2.<em>Ich lerne heute Deutsch. Heute lerne ich Deutsch.</em></li>
+      <li>Yes/no questions start with the verb. W-questions start with wer, was, wo, wann, wie.<em>Kommst du? Wo wohnst du? Wann beginnt der Kurs?</em></li>
+      <li>kein negates a noun with ein or no article; nicht negates everything else.<em>Ich habe kein Auto. Ich komme nicht. Das ist nicht teuer.</em></li>
+      <li>und, oder, aber do not change word order.<em>Ich bin müde, aber ich lerne. Tee oder Kaffee? Er liest und sie kocht.</em></li>
+    </ul>
+    <ul class="tab-pane fade" id="g5">
+      <li>Time: um (clock time), am (day), im (month, season).<em>um 8 Uhr, am Montag, im Mai</em></li>
+      <li>Location (where?) takes the dative: in, an, auf, bei.<em>Ich bin in der Küche. Das Bild hängt an der Wand. Ich wohne bei meinen Eltern.</em></li>
+      <li>Direction (where to?): nach for cities and most countries, zu for people and places.<em>Ich fahre nach Wien. Ich gehe zum Arzt. Ich gehe in die Schule.</em></li>
+    </ul>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>Quiz</h2>
+  <div id="quizBox" aria-live="polite"></div>
+</section>
+
+<section id="progress">
+  <h2>Progress</h2>
+  <div id="stats"></div>
+  <button class="btn-link-muted" id="resetAll">Reset Progress</button>
+</section>
+</main>
+<div id="toast" role="status" aria-live="assertive"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
